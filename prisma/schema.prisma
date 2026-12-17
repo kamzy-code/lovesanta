@@ -75,8 +75,8 @@ model Participant {
   // This is where the event-specific wishlist lives!
   wishlist String? @db.Text
 
-  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
-  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user          User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event         Event   @relation(fields: [eventId], references: [id], onDelete: Cascade)
   givingTo      Match[] @relation("Giver")
   receivingFrom Match[] @relation("Receiver")
 
@@ -170,25 +170,25 @@ model Session {
 }
 
 model User {
-  id            String        @id @default(cuid())
-  firstName     String?
-  lastName      String?
-  username      String?       @unique
-  password      String?
+  id                     String         @id @default(cuid())
+  firstName              String?
+  lastName               String?
+  username               String?        @unique
+  password               String?
   // gender        String?
-  email         String?       @unique
-  emailVerified DateTime?
+  email                  String?        @unique
+  emailVerified          DateTime?
   /// @param loginCount - This is a hack we increment upon login
-  loginCount    Int           @default(0)
-  image         String?
-  role          UserRole      @default(USER)
+  loginCount             Int            @default(0)
+  image                  String?
+  role                   UserRole       @default(USER)
   /// @param bio - a string users can use to write their wishlist
   /// during event participation, we simply copy bio into participant.wishlist
   // bio           String?
-  accounts      Account[]
-  sessions      Session[]
-  createdEvents Event[]       @relation("EventCreator")
-  participating Participant[]
+  accounts               Account[]
+  sessions               Session[]
+  createdEvents          Event[]        @relation("EventCreator")
+  participating          Participant[]
   matchHistoryAsReceiver MatchHistory[] @relation("ReceiverHistory")
 }
 

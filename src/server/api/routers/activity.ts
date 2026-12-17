@@ -79,7 +79,7 @@ export const activityRouter = createTRPCRouter({
       }),
     )
     .query(async ({ ctx, input }) => {
-      console.log(`fetching atcivities for ${input.eventId}`);
+      console.log(`fetching activities for ${input.eventId}`);
       return await ctx.db.activity.findMany({
         where: {
           eventId: input.eventId,

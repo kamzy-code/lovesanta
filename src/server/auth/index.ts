@@ -9,7 +9,6 @@ import { getUserByEmail, getUserById } from "~/lib/db/users";
 import bcrypt from "bcryptjs";
 
 const adapter = PrismaAdapter(db);
-
 // Override the createUser method to handle name -> firstName/lastName mapping
 const customAdapter = {
   ...adapter,

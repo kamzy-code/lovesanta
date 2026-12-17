@@ -34,8 +34,6 @@ export const addActivityAction = async (
     eventId: get("eventId", formData),
   };
 
-  console.log(values);
-
   const giftingSettings =
     values.activity === "GIFTING"
       ? giftingSettingsSchema.safeParse({
@@ -63,7 +61,6 @@ export const addActivityAction = async (
     settings: giftingSettings?.data ?? {},
   };
 
-    console.log(activity);
   try {
     await api.activity.addActivity(activity);
   } catch (error) {
@@ -97,6 +94,5 @@ export const addActivityAction = async (
     return { success: false, errors, values } as AddActivityFormState;
   }
 
- 
   return { success: true, errors, values } as AddActivityFormState;
 };
