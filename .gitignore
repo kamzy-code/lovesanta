@@ -46,6 +46,9 @@ yarn-error.log*
 .idea
 .ignore
 
+#vitest
+.vitest/
+
 
 # custom for seeding initial users
 /src/app/admin/users.json
